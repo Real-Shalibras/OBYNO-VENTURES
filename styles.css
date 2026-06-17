@@ -1,0 +1,245 @@
+:root {
+  --ink: #09111f;
+  --muted: #334155;
+  --muted-strong: #1f2937;
+  --surface: #ffffff;
+  --mist: #f5f7fb;
+  --line: #d8dee8;
+  --palm: #0b6f42;
+  --gold: #f6c343;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--mist);
+  color: var(--ink);
+  font-family: Inter, sans-serif;
+}
+
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  font: inherit;
+}
+
+p,
+blockquote,
+figcaption {
+  text-wrap: pretty;
+}
+
+.text-slate-500,
+.text-slate-600 {
+  color: var(--muted) !important;
+}
+
+.text-slate-700 {
+  color: var(--muted-strong) !important;
+}
+
+.text-palm {
+  color: var(--palm) !important;
+}
+
+.text-gold {
+  color: #d19100 !important;
+}
+
+.bg-gold {
+  background-color: var(--gold) !important;
+}
+
+.bg-palm {
+  background-color: var(--palm) !important;
+}
+
+.bg-ink {
+  background-color: var(--ink) !important;
+}
+
+.category-tab,
+.mobile-nav-link {
+  background: var(--surface);
+  color: var(--muted-strong) !important;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.category-tab.is-active,
+.mobile-nav-link.is-active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #ffffff !important;
+}
+
+.category-tab.is-active .material-symbols-outlined,
+.mobile-nav-link.is-active .material-symbols-outlined {
+  color: #ffffff !important;
+}
+
+.material-symbols-outlined {
+  font-variation-settings: "FILL" 0, "wght" 500, "GRAD" 0, "opsz" 24;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.product-card {
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.product-card:hover,
+.product-card:focus-within {
+  border-color: var(--palm);
+  box-shadow: 0 18px 45px rgba(9, 17, 31, 0.12);
+  transform: translateY(-3px);
+}
+
+.product-card:focus-visible {
+  border-color: var(--palm);
+  box-shadow: 0 0 0 4px rgba(11, 111, 66, 0.18), 0 18px 45px rgba(9, 17, 31, 0.12);
+  outline: none;
+}
+
+.modal-backdrop {
+  align-items: center;
+  background: rgba(9, 17, 31, 0.72);
+  display: none;
+  inset: 0;
+  justify-content: center;
+  padding: 20px;
+  position: fixed;
+  z-index: 80;
+}
+
+.modal-backdrop.is-open {
+  display: flex;
+}
+
+.modal-panel {
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.28);
+  max-height: min(760px, 92vh);
+  max-width: 920px;
+  overflow: auto;
+  width: 100%;
+}
+
+.detail-chip {
+  align-items: center;
+  background: var(--mist);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--muted-strong);
+  display: inline-flex;
+  font-size: 13px;
+  font-weight: 800;
+  gap: 6px;
+  padding: 8px 10px;
+}
+
+body.modal-open {
+  overflow: hidden;
+}
+
+@media (max-width: 640px) {
+  body {
+    padding-bottom: 76px;
+  }
+
+  .whatsapp-label {
+    display: none;
+  }
+
+  .hero-grid {
+    gap: 28px;
+    min-height: auto;
+    padding-bottom: 38px;
+    padding-top: 38px;
+  }
+
+  .hero-section h1 {
+    font-size: 2.25rem;
+    line-height: 1.08;
+  }
+
+  .hero-section p {
+    line-height: 1.75;
+  }
+
+  .hero-card {
+    margin-inline: auto;
+    max-width: 420px;
+    width: 100%;
+  }
+
+  .hero-card img {
+    max-height: 210px;
+  }
+
+  #products,
+  #reviews {
+    padding-bottom: 48px;
+    padding-top: 48px;
+  }
+
+  #why {
+    padding-bottom: 48px;
+    padding-top: 48px;
+  }
+
+  #products h2,
+  #why h2,
+  #reviews h2,
+  #contact h2 {
+    font-size: 1.75rem;
+    line-height: 1.15;
+  }
+
+  .product-card {
+    transform: none;
+  }
+
+  .product-card:hover,
+  .product-card:focus-within {
+    transform: none;
+  }
+
+  .modal-backdrop {
+    align-items: flex-end;
+    padding: 10px;
+  }
+
+  .modal-panel {
+    border-radius: 12px 12px 0 0;
+    max-height: 92vh;
+  }
+
+  .mobile-nav-link {
+    min-height: 52px;
+  }
+}
